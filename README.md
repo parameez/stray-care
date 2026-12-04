@@ -22,3 +22,4 @@
 ตรวจความพร้อมด้วย:
 ```bash
 flutter doctor -v
+??paramee khamsommat 1640902621??
