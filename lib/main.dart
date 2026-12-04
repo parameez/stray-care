@@ -37,7 +37,6 @@ const adoptionFields = [
 
 late SharedPreferences prefs;
 
-// ================= helpers =================
 Map asMap(dynamic v) => v is Map ? v : {};
 
 dynamic pick(Map m, List<String> keys) {
@@ -120,7 +119,6 @@ Color statusColor(String? s) {
   return Colors.blueGrey;
 }
 
-// ================= API =================
 class PageData {
   final List<Map> items;
   final int? total;
@@ -187,7 +185,6 @@ Future<String?> postJson(String path, Map body) async {
   return null;
 }
 
-// ================= รายการโปรด (บันทึกลงเครื่อง) =================
 final favorites = ValueNotifier<Map<String, Map>>({});
 String keyOf(Map m) => '${m['id'] ?? m['title']}';
 
@@ -209,7 +206,6 @@ void toggleFav(Map m) {
   prefs.setString('favs', jsonEncode(f));
 }
 
-// ================= app =================
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   prefs = await SharedPreferences.getInstance();
@@ -273,7 +269,6 @@ class _RootPageState extends State<RootPage> {
   }
 }
 
-// ================= widgets กลาง =================
 class ErrorBox extends StatelessWidget {
   final String msg;
   final VoidCallback onRetry;
@@ -349,7 +344,6 @@ class FavButton extends StatelessWidget {
   );
 }
 
-// ================= หน้ารายการ (ใช้ซ้ำ 3 ชุดข้อมูล) =================
 class ListPage extends StatefulWidget {
   final String path, title, kind;
   const ListPage({
@@ -599,7 +593,6 @@ class ItemCard extends StatelessWidget {
   }
 }
 
-// ================= รายละเอียด (เชื่อมสัตว์ ↔ ศูนย์พักพิง) =================
 class DetailPage extends StatefulWidget {
   final Map item;
   final String kind;
@@ -795,7 +788,6 @@ class _DetailPageState extends State<DetailPage> {
   }
 }
 
-// ================= ฟอร์มเขียนข้อมูล (ใช้ซ้ำ 2 ฟีเจอร์) =================
 class FormPage extends StatefulWidget {
   final String title, path, draftKey;
   final List<F> fields;
@@ -948,7 +940,6 @@ class _FormPageState extends State<FormPage> {
   }
 }
 
-// ================= รายการโปรด =================
 class FavPage extends StatelessWidget {
   const FavPage({super.key});
   @override
